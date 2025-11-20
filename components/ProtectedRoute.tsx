@@ -2,10 +2,21 @@
 
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, isLoading, needsVerification } = useAuth();
   const router = useRouter();
+
+  useEffect(() => {
+    if (!isLoading) {
+      if (!user) {
+        router.replace("/login");
+      } else if (needsVerification) {
+        router.replace("/verify-otp");
+      }
+    }
+  }, [isLoading, user, needsVerification, router]);
 
   if (isLoading) {
     return (
@@ -15,13 +26,7 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
     );
   }
 
-  if (!user) {
-    router.replace("/login");
-    return null;
-  }
-
-  if (needsVerification) {
-    router.replace("/verify-otp");
+  if (!user || needsVerification) {
     return null;
   }
 
