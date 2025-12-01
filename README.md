@@ -156,7 +156,7 @@ Install the [Biome VS Code extension](https://marketplace.visualstudio.com/items
 ## 🗃️ Supabase Setup
 
 1. Create a new project on [Supabase](https://app.supabase.com/)
-2. Go to Authentication → Providers and enable Email provider
+2. Go to Authentication → Sign In/Providers and disable Confirm email
 3. Configure email templates (optional)
 4. Rename `.env.example.local` to `.env.local` and paste your keys
 
