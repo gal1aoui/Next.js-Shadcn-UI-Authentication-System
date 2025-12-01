@@ -1,26 +1,20 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { toast } from "sonner";
+import { routes } from "@/app/routes";
+import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Logo } from "@/components/Logo";
-import { toast } from "sonner";
-import Link from "next/link";
+import type { FormErrorProps, RegisterInput } from "@/types/validation";
 import { registerAction } from "./actions";
-import { FormErrorProps, RegisterInput } from "@/lib/validation";
-import { routes } from "@/app/routes";
 
 const formatErrorMessages = (errors: string[]) => {
   return errors.map((error, index) => (
-    <span key={index}>
+    <span key={`${index}: ${error}`}>
       {error}
       {index < errors.length - 1 && <br />}
     </span>
@@ -62,12 +56,8 @@ export default function Register() {
           <Logo />
         </div>
         <div>
-          <CardTitle className="text-2xl font-bold">
-            Create an account
-          </CardTitle>
-          <CardDescription>
-            Enter your information to get started
-          </CardDescription>
+          <CardTitle className="text-2xl font-bold">Create an account</CardTitle>
+          <CardDescription>Enter your information to get started</CardDescription>
         </div>
       </CardHeader>
 
@@ -81,17 +71,17 @@ export default function Register() {
               type="text"
               placeholder="John Doe"
               value={form.name}
-              onChange={(e) => setForm((prev) => {
-                return {
-                  ...prev,
-                  name: e.target.value
-                }
-              })}
+              onChange={(e) =>
+                setForm((prev) => {
+                  return {
+                    ...prev,
+                    name: e.target.value,
+                  };
+                })
+              }
               className={errors.name ? "border-destructive" : ""}
             />
-            {errors.name && (
-              <p className="text-xs text-destructive">{errors.name.errors}</p>
-            )}
+            {errors.name && <p className="text-xs text-destructive">{errors.name.errors}</p>}
           </div>
 
           <div className="space-y-2">
@@ -102,17 +92,17 @@ export default function Register() {
               type="email"
               placeholder="name@example.com"
               value={form.email}
-              onChange={(e) => setForm((prev) => {
-                return {
-                  ...prev,
-                  email: e.target.value
-                }
-              })}
+              onChange={(e) =>
+                setForm((prev) => {
+                  return {
+                    ...prev,
+                    email: e.target.value,
+                  };
+                })
+              }
               className={errors.email ? "border-destructive" : ""}
             />
-            {errors.email && (
-              <p className="text-xs text-destructive">{errors.email.errors}</p>
-            )}
+            {errors.email && <p className="text-xs text-destructive">{errors.email.errors}</p>}
           </div>
 
           <div className="space-y-2">
@@ -122,12 +112,14 @@ export default function Register() {
               name="password"
               type="password"
               value={form.password}
-              onChange={(e) => setForm((prev) => {
-                return {
-                  ...prev,
-                  name: e.target.value
-                }
-              })}
+              onChange={(e) =>
+                setForm((prev) => {
+                  return {
+                    ...prev,
+                    name: e.target.value,
+                  };
+                })
+              }
               className={errors.password ? "border-destructive" : ""}
             />
             {errors.password && (
@@ -136,8 +128,7 @@ export default function Register() {
               </p>
             )}
             <p className="text-xs text-muted-foreground">
-              Must be at least 8 characters with uppercase, lowercase, and
-              number
+              Must be at least 8 characters with uppercase, lowercase, and number
             </p>
           </div>
 
@@ -148,18 +139,18 @@ export default function Register() {
               name="confirmPassword"
               type="password"
               value={form.confirmPassword}
-              onChange={(e) => setForm((prev) => {
-                return {
-                  ...prev,
-                  name: e.target.value
-                }
-              })}
+              onChange={(e) =>
+                setForm((prev) => {
+                  return {
+                    ...prev,
+                    name: e.target.value,
+                  };
+                })
+              }
               className={errors.confirmPassword ? "border-destructive" : ""}
             />
             {errors.confirmPassword && (
-              <p className="text-xs text-destructive">
-                {errors.confirmPassword.errors}
-              </p>
+              <p className="text-xs text-destructive">{errors.confirmPassword.errors}</p>
             )}
           </div>
 
@@ -170,10 +161,7 @@ export default function Register() {
 
         <div className="mt-4 text-center text-sm text-muted-foreground">
           Already have an account?{" "}
-          <Link
-            href={routes.auth.login}
-            className="font-medium text-primary hover:underline"
-          >
+          <Link href={routes.auth.login} className="font-medium text-primary hover:underline">
             Sign in
           </Link>
         </div>

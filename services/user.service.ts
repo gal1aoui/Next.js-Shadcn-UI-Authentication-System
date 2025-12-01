@@ -1,11 +1,11 @@
-import { createClient } from "@/utils/supabase/server"
+import { createClient } from "@/lib/supabase/server";
 
 export const getCurrentUser = async () => {
-    const supabase = createClient();
+  const supabase = createClient();
 
-    const { data } = await (await supabase).auth.getUser();
+  const { data } = await (await supabase).auth.getUser();
 
-    return { user: data.user?.user_metadata};
+  return { user: data.user?.user_metadata };
 };
 
 export const updateUserVerification = async (status: string) => {
@@ -15,7 +15,7 @@ export const updateUserVerification = async (status: string) => {
   });
 
   if (error) {
-    return {error}
+    return { error };
   }
 
   // refreshing the session, to ensure the user's browser immediately
@@ -23,4 +23,4 @@ export const updateUserVerification = async (status: string) => {
   await (await supabase).auth.refreshSession();
 
   return { user: data.user?.user_metadata };
-}
+};

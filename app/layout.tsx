@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
-import { NotificationProvider } from "@/contexts/NotificationContext";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/themeProvider";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { NotificationProvider } from "@/contexts/NotificationContext";
 
 const roboto = Roboto({
   weight: ["300", "400", "500", "600"],
@@ -26,11 +26,7 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={roboto.variable}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-        >
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <NotificationProvider>
             <TooltipProvider>{children}</TooltipProvider>
             <Toaster />

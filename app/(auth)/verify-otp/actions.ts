@@ -1,13 +1,11 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { routes } from "@/app/routes";
 import VerificationEmail from "@/components/emails/VerificationEmail";
+import { generateOtpCode } from "@/lib/helpers";
 import { sendEmail } from "@/services/mailer.service";
 import { getCurrentUser, updateUserVerification } from "@/services/user.service";
-import {
-  generateOtpCode,
-} from "@/utils/helpers";
-import { redirect } from "next/navigation";
 
 export async function verificationAction(otp: string) {
   const { user } = await getCurrentUser();

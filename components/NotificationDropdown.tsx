@@ -1,6 +1,7 @@
 "use client";
 
 import { Bell } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -10,9 +11,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Badge } from "@/components/ui/badge";
-import { useNotifications } from "@/contexts/NotificationContext";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useNotifications } from "@/contexts/NotificationContext";
 
 export function NotificationDropdown() {
   const { notifications, unreadCount, markAsRead, markAllAsRead } = useNotifications();
@@ -49,9 +49,7 @@ export function NotificationDropdown() {
         <DropdownMenuSeparator />
         <ScrollArea className="h-[300px]">
           {notifications.length === 0 ? (
-            <div className="p-4 text-center text-sm text-muted-foreground">
-              No notifications
-            </div>
+            <div className="p-4 text-center text-sm text-muted-foreground">No notifications</div>
           ) : (
             notifications.map((notification) => (
               <DropdownMenuItem
@@ -65,9 +63,7 @@ export function NotificationDropdown() {
                     <span className="h-2 w-2 rounded-full bg-primary shrink-0 mt-1" />
                   )}
                 </div>
-                <span className="text-xs text-muted-foreground">
-                  {notification.message}
-                </span>
+                <span className="text-xs text-muted-foreground">{notification.message}</span>
                 <span className="text-xs text-muted-foreground">{notification.time}</span>
               </DropdownMenuItem>
             ))

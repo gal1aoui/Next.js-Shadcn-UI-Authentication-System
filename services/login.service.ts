@@ -1,6 +1,6 @@
-import { LoginInput, loginSchema } from "@/lib/validation";
-import { createClient } from "@/utils/supabase/client";
 import z from "zod";
+import { createClient } from "@/lib/supabase/client";
+import { type LoginInput, loginSchema } from "@/types/validation";
 
 const supabase = createClient();
 
@@ -25,5 +25,5 @@ export async function signInWithEmail(formData: LoginInput) {
     return { supabaseError: error.message };
   }
 
-  return { user: data.user.user_metadata }
+  return { user: data.user.user_metadata };
 }

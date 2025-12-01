@@ -1,17 +1,17 @@
 "use client";
 
-import { AppSidebar } from "@/components/AppSidebar";
-import { Logo } from "@/components/Logo";
-import { NotificationDropdown } from "@/components/NotificationDropdown";
-import { Button } from "@/components/ui/button";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { Spinner } from "@/components/ui/spinner";
-import { UserAvatarSkeleton } from "@/components/UserAvatar";
-import { signOut } from "@/utils/helpers";
 import { LogOut, Menu } from "lucide-react";
 import dynamic from "next/dynamic";
 import { redirect } from "next/navigation";
 import { toast } from "sonner";
+import { AppSidebar } from "@/components/AppSidebar";
+import { Logo } from "@/components/Logo";
+import { NotificationDropdown } from "@/components/NotificationDropdown";
+import { UserAvatarSkeleton } from "@/components/UserAvatar";
+import { Button } from "@/components/ui/button";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { Spinner } from "@/components/ui/spinner";
+import { signOut } from "@/lib/helpers";
 
 const UserAvatar = dynamic(() => import("@/components/UserAvatar"), {
   loading: () => <UserAvatarSkeleton />,
@@ -50,7 +50,7 @@ export default function Layout({
                 <SidebarTrigger>
                   <Menu className="h-5 w-5" />
                 </SidebarTrigger>
-                <Logo size={150}/>
+                <Logo size={150} />
               </div>
 
               <div className="flex items-center gap-4">

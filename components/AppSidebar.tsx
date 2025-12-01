@@ -1,6 +1,9 @@
 "use client";
 
-import { LayoutDashboard, KanbanSquare } from "lucide-react";
+import { KanbanSquare, LayoutDashboard } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { routes } from "@/app/routes";
 import {
   Sidebar,
   SidebarContent,
@@ -12,9 +15,6 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { routes } from "@/app/routes";
 
 const items = [
   { title: "Dashboard", url: routes.dashboard.home, icon: LayoutDashboard },

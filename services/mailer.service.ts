@@ -1,6 +1,6 @@
 "use server";
 
-import { resend, FROM } from "@/lib/mailer";
+import { FROM, resend } from "@/lib/mailer";
 
 interface EmailProps {
   to: string | undefined;

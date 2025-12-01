@@ -1,8 +1,7 @@
 "use client";
 
-import { Spinner } from "@/components/ui/spinner";
 import dynamic from "next/dynamic";
-import { Suspense } from "react";
+import { Spinner } from "@/components/ui/spinner";
 
 const ThemeToggle = dynamic(() => import("@/components/ThemeToggle"), {
   loading: () => <Spinner className="size-8" />,

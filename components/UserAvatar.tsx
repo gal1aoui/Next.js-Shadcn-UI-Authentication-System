@@ -1,6 +1,6 @@
 "use client";
 
-import { currentUser } from "@/utils/helpers";
+import { currentUser } from "@/lib/helpers";
 import { Avatar, AvatarFallback } from "./ui/avatar";
 import { Skeleton } from "./ui/skeleton";
 

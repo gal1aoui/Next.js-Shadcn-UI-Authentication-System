@@ -1,9 +1,9 @@
 "use server";
 
-import { RegisterInput, registerSchema } from "@/lib/validation";
-import { generateOtpCode } from "@/utils/helpers";
-import { createClient } from "@/utils/supabase/server";
 import z from "zod";
+import { generateOtpCode } from "@/lib/helpers";
+import { createClient } from "@/lib/supabase/server";
+import { type RegisterInput, registerSchema } from "@/types/validation";
 
 export async function signUpNewUser(formData: RegisterInput) {
   const supabase = createClient();
@@ -12,7 +12,7 @@ export async function signUpNewUser(formData: RegisterInput) {
     email: formData.email,
     name: formData.name,
     password: formData.password,
-    confirmPassword: formData.confirmPassword
+    confirmPassword: formData.confirmPassword,
   };
 
   const parsed = registerSchema.safeParse(form);
@@ -30,11 +30,11 @@ export async function signUpNewUser(formData: RegisterInput) {
     password,
 
     options: {
-      emailRedirectTo: '/login',
+      emailRedirectTo: "/login",
       data: {
         name,
-        verified_code: otp
-      }
+        verified_code: otp,
+      },
     },
   });
 
@@ -42,5 +42,5 @@ export async function signUpNewUser(formData: RegisterInput) {
     return { supabaseError: error.message };
   }
 
-  return { success: true, otp }
+  return { success: true, otp };
 }

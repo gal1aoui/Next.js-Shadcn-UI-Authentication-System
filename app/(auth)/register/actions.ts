@@ -1,17 +1,17 @@
 "use server";
 
-import { routes } from "@/app/routes";
-import WelcomeEmail from "../../../components/emails/WelcomeEmail";
-import { RegisterInput } from "@/lib/validation";
-import { signUpNewUser } from "@/services/register.service";
 import { redirect } from "next/navigation";
+import { routes } from "@/app/routes";
 import { sendEmail } from "@/services/mailer.service";
+import { signUpNewUser } from "@/services/register.service";
+import type { RegisterInput } from "@/types/validation";
+import WelcomeEmail from "../../../components/emails/WelcomeEmail";
 
 export async function registerAction(formData: RegisterInput) {
-  const { supabaseError, error, success, otp } = await signUpNewUser(formData);
+  const { supabaseError, error, otp } = await signUpNewUser(formData);
 
   if (supabaseError || error) {
-    return supabaseError ? {serverError: supabaseError} : {error};
+    return supabaseError ? { serverError: supabaseError } : { error };
   }
 
   const mailer = await sendEmail({

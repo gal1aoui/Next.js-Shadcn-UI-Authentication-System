@@ -1,21 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from "@/components/ui/input-otp";
-import { Logo } from "@/components/Logo";
 import { toast } from "sonner";
+import { Logo } from "@/components/Logo";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { resendVerificationAction, verificationAction } from "./actions";
 
 export default function VerifyOtp() {
@@ -53,12 +43,8 @@ export default function VerifyOtp() {
           <Logo />
         </div>
         <div>
-          <CardTitle className="text-2xl font-bold">
-            Verify your email
-          </CardTitle>
-          <CardDescription>
-            Enter the 6-digit code sent to your email address
-          </CardDescription>
+          <CardTitle className="text-2xl font-bold">Verify your email</CardTitle>
+          <CardDescription>Enter the 6-digit code sent to your email address</CardDescription>
         </div>
       </CardHeader>
 
@@ -77,11 +63,7 @@ export default function VerifyOtp() {
             </InputOTP>
           </div>
 
-          <Button
-            type="submit"
-            className="w-full"
-            disabled={isLoading || otp.length !== 6}
-          >
+          <Button type="submit" className="w-full" disabled={isLoading || otp.length !== 6}>
             {isLoading ? "Verifying..." : "Verify Email"}
           </Button>
 

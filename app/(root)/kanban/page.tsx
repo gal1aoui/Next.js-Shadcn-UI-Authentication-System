@@ -1,10 +1,10 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface Task {
@@ -34,15 +34,18 @@ export default function Kanban() {
       id: "inprogress",
       title: "In Progress",
       tasks: [
-        { id: "3", title: "Implement user authentication system", priority: "high", assignee: "JD" },
+        {
+          id: "3",
+          title: "Implement user authentication system",
+          priority: "high",
+          assignee: "JD",
+        },
       ],
     },
     {
       id: "review",
       title: "Review",
-      tasks: [
-        { id: "4", title: "Design Dashboard", priority: "medium", assignee: "AB" },
-      ],
+      tasks: [{ id: "4", title: "Design Dashboard", priority: "medium", assignee: "AB" }],
     },
     {
       id: "done",

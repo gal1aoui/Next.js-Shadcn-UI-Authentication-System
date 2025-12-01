@@ -1,9 +1,13 @@
 "use client";
 
-import { currentUser } from "@/utils/helpers";
+import { currentUser } from "@/lib/helpers";
 
 export default function UserName() {
-  return <h2 className="text-3xl font-bold tracking-tight flex gap-2 items-center">Good morning, {currentUser && currentUser.name}</h2>
+  return (
+    <h2 className="text-3xl font-bold tracking-tight flex gap-2 items-center">
+      Good morning, {currentUser?.name}
+    </h2>
+  );
 }
 
 export function UserNameSkeleton() {

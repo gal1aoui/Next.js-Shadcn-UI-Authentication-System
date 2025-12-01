@@ -4,24 +4,20 @@ import {
   Head,
   Heading,
   Html,
+  Img,
   Preview,
   Section,
-  Text,
-  Img,
   Tailwind,
-} from '@react-email/components';
-import { Avatar, AvatarFallback } from '../ui/avatar';
-import EmailFooter from './EmailFooter';
+  Text,
+} from "@react-email/components";
+import EmailFooter from "./EmailFooter";
 
 interface EmailVerificationProps {
   name: string;
   verificationCode: string;
 }
 
-export const EmailVerification = ({
-  name,
-  verificationCode,
-}: EmailVerificationProps) => (
+export const EmailVerification = ({ name, verificationCode }: EmailVerificationProps) => (
   <Html>
     <Head />
     <Preview>Verify your email address - {verificationCode}</Preview>
@@ -42,8 +38,8 @@ export const EmailVerification = ({
             <Text className="text-base text-gray-700 mb-4">Hi {name},</Text>
 
             <Text className="text-base text-gray-700 mb-4">
-              Thank you for signing up! To complete your registration, please
-              verify your email address using the code below:
+              Thank you for signing up! To complete your registration, please verify your email
+              address using the code below:
             </Text>
 
             <Section className="bg-gray-100 rounded-lg p-6 my-8 border-2 border-dashed border-gray-300">
@@ -53,8 +49,7 @@ export const EmailVerification = ({
             </Section>
 
             <Text className="text-base text-gray-700 mb-4">
-              This verification code will expire in 15 minutes for security
-              purposes.
+              This verification code will expire in 15 minutes for security purposes.
             </Text>
 
             <Text className="text-base text-gray-700 mb-6">

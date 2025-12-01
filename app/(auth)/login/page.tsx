@@ -1,24 +1,18 @@
 "use client";
 
+import { Github, Mail } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
+import { toast } from "sonner";
+import { routes } from "@/app/routes";
+import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Github, Mail } from "lucide-react";
-import { Logo } from "@/components/Logo";
-import { toast } from "sonner";
-import Link from "next/link";
+import type { FormErrorProps, LoginInput } from "@/types/validation";
 import { loginAction } from "./actions";
-import { FormErrorProps, LoginInput } from "@/lib/validation";
-import { routes } from "@/app/routes";
 
 export default function Login() {
   const [form, setForm] = useState<LoginInput>({ email: "", password: "" });
@@ -42,14 +36,12 @@ export default function Login() {
     setIsLoading((prev) => !prev);
   };
 
-  const handleProviderLogin = async (
-    provider: "google" | "github" | "microsoft"
-  ) => {
+  const handleProviderLogin = async (_provider: "google" | "github" | "microsoft") => {
     try {
       // await loginWithProvider(provider);
       toast.success("Welcome!");
       // router.push("/dashboard");
-    } catch (error) {
+    } catch (_error) {
       toast.error("Authentication failed");
     }
   };
@@ -94,11 +86,7 @@ export default function Login() {
             disabled={isLoading}
             className="w-full"
           >
-            <svg
-              className="mr-2 h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
+            <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M11.4 24H0V12.6h11.4V24zM24 24H12.6V12.6H24V24zM11.4 11.4H0V0h11.4v11.4zm12.6 0H12.6V0H24v11.4z" />
             </svg>
             Continue with Microsoft
@@ -110,9 +98,7 @@ export default function Login() {
             <Separator />
           </div>
           <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-card px-2 text-muted-foreground">
-              Or continue with email
-            </span>
+            <span className="bg-card px-2 text-muted-foreground">Or continue with email</span>
           </div>
         </div>
 
@@ -134,9 +120,7 @@ export default function Login() {
               }
               className={errors.email ? "border-destructive" : ""}
             />
-            {errors.email && (
-              <p className="text-xs text-destructive">{errors.email.errors}</p>
-            )}
+            {errors.email && <p className="text-xs text-destructive">{errors.email.errors}</p>}
           </div>
 
           <div className="space-y-2">
@@ -156,9 +140,7 @@ export default function Login() {
               className={errors.password ? "border-destructive" : ""}
             />
             {errors.password && (
-              <p className="text-xs text-destructive">
-                {errors.password.errors}
-              </p>
+              <p className="text-xs text-destructive">{errors.password.errors}</p>
             )}
           </div>
 
@@ -169,10 +151,7 @@ export default function Login() {
 
         <div className="text-center text-sm text-muted-foreground">
           Don't have an account?{" "}
-          <Link
-            href={routes.auth.register}
-            className="font-medium text-primary hover:underline"
-          >
+          <Link href={routes.auth.register} className="font-medium text-primary hover:underline">
             Sign up
           </Link>
         </div>
