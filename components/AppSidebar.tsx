@@ -14,10 +14,11 @@ import {
 } from "@/components/ui/sidebar";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { routes } from "@/app/routes";
 
 const items = [
-  { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
-  { title: "Kanban Board", url: "/kanban", icon: KanbanSquare },
+  { title: "Dashboard", url: routes.dashboard.home, icon: LayoutDashboard },
+  { title: "Kanban Board", url: routes.dashboard.kanban, icon: KanbanSquare },
 ];
 
 export function AppSidebar() {

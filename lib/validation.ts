@@ -47,3 +47,26 @@ export const otpSchema = z.object({
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type OtpInput = z.infer<typeof otpSchema>;
+
+export type FormErrorProps = {
+  email?:
+    | {
+        errors: string[];
+      }
+    | undefined;
+  password?:
+    | {
+        errors: string[];
+      }
+    | undefined;
+  name?:
+    | {
+        errors: string[];
+      }
+    | undefined;
+  confirmPassword?:
+    | {
+        errors: string[];
+      }
+    | undefined;
+};

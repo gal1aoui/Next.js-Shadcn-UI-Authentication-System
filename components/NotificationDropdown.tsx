@@ -62,7 +62,7 @@ export function NotificationDropdown() {
                 <div className="flex w-full items-start justify-between gap-2">
                   <span className="font-medium text-sm">{notification.title}</span>
                   {!notification.read && (
-                    <span className="h-2 w-2 rounded-full bg-primary flex-shrink-0 mt-1" />
+                    <span className="h-2 w-2 rounded-full bg-primary shrink-0 mt-1" />
                   )}
                 </div>
                 <span className="text-xs text-muted-foreground">

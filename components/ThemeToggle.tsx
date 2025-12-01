@@ -1,24 +1,28 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, MonitorCog } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useTheme } from "@/contexts/ThemeContext";
+import { useTheme } from "next-themes";
 
-export function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
+const themePreview = (theme: string | undefined) => {
+  switch (theme) {
+    case "light": return <Sun className="h-5 w-5" />;
+    case "dark": return <Moon className="h-5 w-5" />;
+    default: return <MonitorCog className="h-5 w-5" />;
+  }
+}
+
+export default function ThemeToggle() {
+  const {setTheme, theme} = useTheme();
 
   return (
     <Button
       variant="ghost"
       size="icon"
-      onClick={toggleTheme}
+      onClick={() => setTheme((prev) => (prev === "light" ? "dark" : prev === "dark" ? "system" : "light"))}
       className="rounded-full"
     >
-      {theme === "light" ? (
-        <Moon className="h-5 w-5" />
-      ) : (
-        <Sun className="h-5 w-5" />
-      )}
+      {themePreview(theme)}
       <span className="sr-only">Toggle theme</span>
     </Button>
   );

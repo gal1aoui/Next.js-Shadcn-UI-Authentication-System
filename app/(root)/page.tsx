@@ -1,6 +1,5 @@
 "use client";
 
-import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,9 +13,15 @@ import {
   GitBranch,
   PlayCircle,
 } from "lucide-react";
+import { UserNameSkeleton } from "@/components/UserName";
+import dynamic from "next/dynamic";
+
+const UserName = dynamic(() => import("@/components/UserName"), {
+  loading: () => <UserNameSkeleton />,
+  ssr: false,
+});
 
 export default function Dashboard() {
-  const { user } = useAuth();
 
   const recentTickets = [
     { id: 1, title: "Implement user authentication system", status: "In Progress", priority: "high" },
@@ -35,7 +40,7 @@ export default function Dashboard() {
     <div className="flex-1 space-y-4 p-8 pt-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Good morning, {user?.name}</h2>
+          <UserName />
           <p className="text-muted-foreground">Here's what's happening with your projects today.</p>
         </div>
         <Button className="gap-2">
