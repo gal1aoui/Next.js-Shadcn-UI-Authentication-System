@@ -43,11 +43,11 @@ npm install
 
 3. **Set up environment variables**
 
-Create a `.env.local` file in the root directory:
+Rename `.env.example.local` to `.env.local` file in the root directory:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publish_key
 ```
 
 Get these values from your [Supabase Project Settings](https://app.supabase.com) → API.
