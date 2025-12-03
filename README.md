@@ -23,8 +23,10 @@ Modern authentication system built with Next.js 16, Supabase, Shadcn UI, and Typ
 ### Prerequisites
 
 - Node.js 18.x or higher
-- npm, yarn, pnpm, or bun
+- npm
 - Supabase account and project
+- Resend account for email delivery
+- Docker Desktop (optional, for containerization)
 
 ### Installation
 
@@ -48,6 +50,8 @@ Rename `.env.example.local` to `.env.local` file in the root directory:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_publish_key
+RESEND_API_KEY=your_resend_api_key
+FROM_EMAIL=onboarding@resend.dev
 ```
 
 Get these values from your [Supabase Project Settings](https://app.supabase.com) → API.
@@ -94,11 +98,14 @@ Navigate to [http://localhost:3000](http://localhost:3000) to see the applicatio
 - **Language:** [TypeScript](https://www.typescriptlang.org/)
 - **Authentication:** [Supabase Auth](https://supabase.com/docs/guides/auth)
 - **Database:** [Supabase](https://supabase.com/)
+- **Email Service:** [Resend](https://resend.com/)
+- **Email Templates:** [React Email](https://react.email/)
 - **UI Components:** [Shadcn UI](https://ui.shadcn.com/)
-- **Mailer:** [Resend](https://resend.com/)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **Validation:** [Zod](https://zod.dev/)
 - **Font:** [Geist](https://vercel.com/font)
 - **Linter/Formatter:** [Biome.js](https://biomejs.dev/)
+- **Containerization:** [Docker](https://www.docker.com/)
 
 ## 🛠️ Available Scripts
 
@@ -112,45 +119,12 @@ npm run start        # Start production server
 npm run lint         # Run Biome linter
 npm run format       # Format code with Biome
 npm run check        # Run Biome checks (lint + format check)
-```
 
-## 🔧 Biome.js Setup
-
-This project uses Biome.js for linting and formatting. To set it up:
-
-1. **Install Biome**
-
-```bash
-npm install --save-dev --save-exact @biomejs/biome
-```
-
-2. **Add scripts to package.json**
-
-```json
-{
-  "scripts": {
-    "lint": "biome lint ./",
-    "format": "biome format --write ./",
-    "check": "biome check --write ./"
-  }
-}
-```
-
-3. **VS Code Integration** (Optional)
-
-Install the [Biome VS Code extension](https://marketplace.visualstudio.com/items?itemName=biomejs.biome) and add to your `.vscode/settings.json`:
-
-```json
-{
-  "editor.defaultFormatter": "biomejs.biome",
-  "editor.formatOnSave": true,
-  "[typescript]": {
-    "editor.defaultFormatter": "biomejs.biome"
-  },
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "biomejs.biome"
-  }
-}
+# Docker (optional)
+# Build
+docker build -t image-name:latest .
+# Run
+docker run -p 3000:3000 --env-file .env.local image-name:latest
 ```
 
 ## 🗃️ Supabase Setup
@@ -173,6 +147,41 @@ Customize the theme by editing `app/globals.css`. The project uses CSS variables
   /* Add your custom variables */
 }
 ```
+
+#### GitHub Container Registry (Optional)
+
+Publish your Docker image to GitHub Packages for easy distribution and deployment:
+
+1. **Build and tag your image:**
+```bash
+docker build -t ghcr.io/your-username/your-image-name:latest .
+```
+
+2. **Login to GitHub Container Registry:**
+```bash
+docker login ghcr.io
+# Username: your-github-username
+# Password: ********
+# for the password you can generate a new token with write:packages rights enabled
+```
+
+3. **Push to registry:**
+```bash
+docker push ghcr.io/your-username/your-image-name:latest
+```
+
+4. **Pull and run on any server:**
+```bash
+docker pull ghcr.io/your-username/your-image-name:latest
+docker run -d -p 3000:3000 --env-file .env.local ghcr.io/your-username/your-image-name:latest
+```
+
+**Benefits of GitHub Packages:**
+- Free for public repositories
+- Integrated with your GitHub repository
+- Version control for Docker images
+- Easy team collaboration
+- Automated builds with GitHub Actions
 
 ### Components
 
